@@ -1,0 +1,57 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Site.Master.cs" Inherits="Banco.SiteMaster" %>
+
+<!DOCTYPE html>
+<html lang="es">
+<head runat="server">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ExamenUH</title>
+    <link rel="stylesheet" href="~/css/estilos.css" runat="server" />
+</head>
+<body>
+    <form id="formPrincipal" runat="server">
+        <header class="encabezado">
+            <div class="encabezado-interno">
+                <a class="marca" runat="server" href="~/CapaPresentacion/Inicio.aspx">Examen<span>UH</span></a>
+
+                <asp:PlaceHolder ID="phMenu" runat="server" Visible="false">
+                    <input type="checkbox" id="menuToggle" class="menu-toggle" />
+                    <label for="menuToggle" class="menu-boton">&#9776; Menú</label>
+
+                    <nav class="menu" aria-label="Menú principal">
+                        <a runat="server" href="~/CapaPresentacion/Inicio.aspx">Inicio</a>
+
+                        <asp:PlaceHolder ID="phMenuAdmin" runat="server" Visible="false">
+                            <a runat="server" href="~/CapaPresentacion/Admin/Roles.aspx">Roles</a>
+                            <a runat="server" href="~/CapaPresentacion/Admin/Tipos.aspx">Tipos</a>
+                            <a runat="server" href="~/CapaPresentacion/Admin/Personas.aspx">Personas</a>
+                            <a runat="server" href="~/CapaPresentacion/Admin/Usuarios.aspx">Usuarios</a>
+                            <a runat="server" href="~/CapaPresentacion/Admin/BancoPreguntas.aspx">Preguntas</a>
+                            <a runat="server" href="~/CapaPresentacion/Admin/Intentos.aspx">Intentos</a>
+                        </asp:PlaceHolder>
+
+                        <asp:PlaceHolder ID="phMenuEstudiante" runat="server" Visible="false">
+                            <a runat="server" href="~/CapaPresentacion/Preguntas.aspx">Realizar examen</a>
+                            <a runat="server" href="~/CapaPresentacion/MisIntentos.aspx">Mis intentos</a>
+                        </asp:PlaceHolder>
+                    </nav>
+
+                    <div class="usuario-menu">
+                        <asp:Literal ID="litUsuario" runat="server" Mode="Encode" />
+                        <span class="rol"><asp:Literal ID="litRol" runat="server" Mode="Encode" /></span>
+                        <span class="menu"><a class="salir" runat="server" href="~/Logout.aspx">Cerrar sesión</a></span>
+                    </div>
+                </asp:PlaceHolder>
+            </div>
+        </header>
+
+        <main class="contenido">
+            <asp:Panel ID="pnlMensaje" runat="server" Visible="false" role="status">
+                <asp:Literal ID="litMensaje" runat="server" Mode="Encode" />
+            </asp:Panel>
+
+            <asp:ContentPlaceHolder ID="cphContenido" runat="server" />
+        </main>
+    </form>
+</body>
+</html>

@@ -1,0 +1,8 @@
+<%@ Page Language="C#" %>
+<script runat="server">
+  protected void Page_Load(object s, EventArgs e) {
+    int id = 2; int.TryParse(Request.QueryString["id"], out id); if (id == 0) id = 2;
+    Session["Usuario"] = new Banco.Entidades.UsuarioSesion { IdUsuario = id, NombreCompleto = "Usuario " + id, Correo = "u@x.edu", Rol = Request.QueryString["rol"] };
+    Response.Write("SESION-OK");
+  }
+</script>

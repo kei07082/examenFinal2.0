@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="620" viewBox="0 0 900 620" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475069"/></marker>
+  </defs>
+  <rect width="900" height="620" fill="#ffffff"/>
+  <text x="450" y="34" text-anchor="middle" font-size="22" font-weight="700" fill="#172036">ExamenUH — Arquitectura en capas</text>
+
+  <rect x="300" y="55" width="300" height="46" rx="10" fill="#eef1f7" stroke="#b8c1d6"/>
+  <text x="450" y="84" text-anchor="middle" font-size="15" fill="#172036">Navegador (estudiante / administrador)</text>
+  <line x1="450" y1="101" x2="450" y2="128" stroke="#475069" stroke-width="2" marker-end="url(#f)"/>
+
+  <rect x="120" y="130" width="560" height="110" rx="12" fill="#e8eefc" stroke="#2f5bd3" stroke-width="2"/>
+  <text x="140" y="156" font-size="16" font-weight="700" fill="#2347a8">Capa de presentación</text>
+  <text x="140" y="180" font-size="13" fill="#1d2433">Site.Master · css/estilos.css · Login.aspx · CapaPresentacion/*.aspx · Admin/*.aspx</text>
+  <text x="140" y="201" font-size="13" fill="#1d2433">PaginaBase / PaginaAdmin / PaginaEstudiante: revisan sesión y rol EN EL SERVIDOR</text>
+  <text x="140" y="222" font-size="13" fill="#5b6578">Muestra datos y mensajes. No ejecuta SQL ni calcula notas.</text>
+  <line x1="400" y1="240" x2="400" y2="268" stroke="#475069" stroke-width="2" marker-end="url(#f)"/>
+
+  <rect x="120" y="270" width="560" height="110" rx="12" fill="#e6f5ec" stroke="#1f8a4c" stroke-width="2"/>
+  <text x="140" y="296" font-size="16" font-weight="700" fill="#145c33">Capa lógica (CapaLogica)</text>
+  <text x="140" y="320" font-size="13" fill="#1d2433">AutenticacionLogica · Seguridad (PBKDF2) · RolLogica · TipoLogica · PersonaLogica</text>
+  <text x="140" y="341" font-size="13" fill="#1d2433">UsuarioLogica · PreguntaLogica · ExamenLogica (calcula la nota) · Validar</text>
+  <text x="140" y="362" font-size="13" fill="#5b6578">Reglas del negocio, validaciones, control de intentos y cálculo de notas.</text>
+  <line x1="400" y1="380" x2="400" y2="408" stroke="#475069" stroke-width="2" marker-end="url(#f)"/>
+
+  <rect x="120" y="410" width="560" height="100" rx="12" fill="#fff6e0" stroke="#c99a1a" stroke-width="2"/>
+  <text x="140" y="436" font-size="16" font-weight="700" fill="#7a5600">Capa de datos (CapaDatos)</text>
+  <text x="140" y="460" font-size="13" fill="#1d2433">Conexion · AccesoDatos · RolDatos · TipoDatos · PersonaDatos · UsuarioDatos</text>
+  <text x="140" y="481" font-size="13" fill="#1d2433">PreguntaDatos · IntentoDatos — solo procedimientos almacenados con parámetros</text>
+  <line x1="400" y1="510" x2="400" y2="538" stroke="#475069" stroke-width="2" marker-end="url(#f)"/>
+
+  <rect x="220" y="540" width="360" height="56" rx="12" fill="#172036"/>
+  <text x="400" y="565" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">SQL Server — ExamenDB</text>
+  <text x="400" y="585" text-anchor="middle" font-size="12" fill="#cfdcff">8 tablas · 38 procedimientos pa_* (ExamenDB.sql)</text>
+
+  <rect x="715" y="130" width="160" height="380" rx="12" fill="#f6f8fc" stroke="#8a94ab" stroke-dasharray="6 4" stroke-width="2"/>
+  <text x="795" y="158" text-anchor="middle" font-size="16" font-weight="700" fill="#172036">Entidades</text>
+  <text x="795" y="186" text-anchor="middle" font-size="12.5" fill="#1d2433">Rol · Tipo · Persona</text>
+  <text x="795" y="206" text-anchor="middle" font-size="12.5" fill="#1d2433">Usuario · UsuarioSesion</text>
+  <text x="795" y="226" text-anchor="middle" font-size="12.5" fill="#1d2433">Pregunta · Respuesta</text>
+  <text x="795" y="246" text-anchor="middle" font-size="12.5" fill="#1d2433">Intento · PreguntaExamen</text>
+  <text x="795" y="266" text-anchor="middle" font-size="12.5" fill="#1d2433">Calificacion · …</text>
+  <text x="795" y="300" text-anchor="middle" font-size="12" fill="#5b6578">Clases simples que</text>
+  <text x="795" y="317" text-anchor="middle" font-size="12" fill="#5b6578">viajan entre las capas</text>
+  <text x="795" y="334" text-anchor="middle" font-size="12" fill="#5b6578">(las usan las tres)</text>
+  <line x1="680" y1="185" x2="713" y2="185" stroke="#8a94ab" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <line x1="680" y1="325" x2="713" y2="325" stroke="#8a94ab" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <line x1="680" y1="460" x2="713" y2="460" stroke="#8a94ab" stroke-width="1.5" stroke-dasharray="4 3"/>
+
+  <text x="40" y="610" font-size="12" fill="#5b6578">Flecha continua = "llama a". Cada capa solo llama a la capa inmediata inferior.</text>
+</svg>
